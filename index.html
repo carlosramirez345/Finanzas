@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#531B24" />
+  <title>Mango con Chile · Finanzas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Mango con Chile · Finanzas</h1>
+          <span id="subtitle-date">Control personal y de agencia</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <nav class="segmented" aria-label="Cambiar espacio de trabajo">
+          <button type="button" class="active" data-view="personal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            Mis Finanzas
+          </button>
+          <button type="button" data-view="agency">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            </svg>
+            Mango con Chile
+          </button>
+        </nav>
+
+        <button type="button" id="auth-btn" class="sync-btn" title="Sincronizar con Firebase">
+          <span id="sync-dot" class="status-dot"></span>
+          <span id="auth-label">Modo Local</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: PERSONAL -->
+    <main id="view-personal" class="view-section active">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Ingreso mensual</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          </div>
+          <div class="inline-income">
+            <span>$</span>
+            <input type="number" id="personal-income-input" min="0" step="100" value="10000" aria-label="Ingreso mensual personal" />
+          </div>
+          <span class="kpi-sub">MXN editables</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Pagos fijos</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="kpi-value" id="kpi-fixed">$0</div>
+          <span class="kpi-sub" id="kpi-fixed-pending">0 pendientes</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Gastos diarios</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          </div>
+          <div class="kpi-value" id="kpi-daily">$0</div>
+          <span class="kpi-sub" id="kpi-daily-count">0 registros</span>
+        </div>
+
+        <div class="kpi-card highlight">
+          <div class="kpi-label">
+            <span>Saldo libre</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          </div>
+          <div class="kpi-value" id="kpi-balance">$0</div>
+          <span class="kpi-sub" id="kpi-savings-rate">0% libre</span>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <!-- Radar de pagos -->
+        <section class="glass-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Radar de pagos y suscripciones
+            </h2>
+            <span class="badge-count" id="fixed-badge">0 pagos</span>
+          </div>
+
+          <form id="fixed-form" class="form-grid">
+            <div class="field">
+              <label for="fixed-name">Concepto</label>
+              <input id="fixed-name" type="text" placeholder="Ej. Tarjeta Nu, Megacable" required />
+            </div>
+            <div class="field">
+              <label for="fixed-amount">Monto (MXN)</label>
+              <input id="fixed-amount" type="number" min="0" step="1" placeholder="500" required />
+            </div>
+            <div class="field">
+              <label for="fixed-due">Fecha límite / día</label>
+              <input id="fixed-due" type="text" placeholder="Ej. Día 16 o 28 dic" required />
+            </div>
+            <div class="field">
+              <label for="fixed-cat">Categoría</label>
+              <select id="fixed-cat">
+                <option value="Crédito">Crédito</option>
+                <option value="Servicio">Servicio</option>
+                <option value="Suscripción">Suscripción</option>
+                <option value="Membresía">Membresía</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label class="checkbox-row">
+                <input type="checkbox" id="fixed-trial" />
+                Marcar como prueba gratuita (recordatorio para cancelar antes del cobro)
+              </label>
+            </div>
+            <button type="submit" class="btn-primary full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar pago fijo
+            </button>
+          </form>
+
+          <div id="fixed-list" class="item-list"></div>
+        </section>
+
+        <!-- Gastos diarios -->
+        <section class="glass-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Registro rápido de gastos
+            </h2>
+            <button type="button" id="export-btn" class="btn-ghost">Exportar JSON</button>
+          </div>
+
+          <form id="daily-form" class="form-grid">
+            <div class="field full">
+              <label for="daily-name">¿En qué gastaste?</label>
+              <input id="daily-name" type="text" placeholder="Ej. Uber, café, despensa" required />
+            </div>
+            <div class="field">
+              <label for="daily-amount">Monto (MXN)</label>
+              <input id="daily-amount" type="number" min="1" step="1" placeholder="120" required />
+            </div>
+            <div class="field">
+              <label for="daily-cat">Categoría</label>
+              <select id="daily-cat">
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Universidad">Universidad</option>
+                <option value="Mascota">Mascota</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Registrar gasto
+            </button>
+          </form>
+
+          <div id="daily-list" class="item-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 2: MANGO CON CHILE -->
+    <main id="view-agency" class="view-section">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Ingresos cobrados</span></div>
+          <div class="kpi-value" id="ag-income">$0</div>
+          <span class="kpi-sub" id="ag-pending-income">$0 por cobrar</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Gastos operativos</span></div>
+          <div class="kpi-value" id="ag-expenses">$0</div>
+          <span class="kpi-sub">Herramientas, hosting, ads</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Fondo de reserva</span></div>
+          <div class="kpi-value" id="ag-reserve">$0</div>
+          <span class="kpi-sub" id="ag-reserve-pct-label">15% de utilidad</span>
+        </div>
+
+        <div class="kpi-card highlight">
+          <div class="kpi-label"><span>Utilidad repartible</span></div>
+          <div class="kpi-value" id="ag-distributable">$0</div>
+          <span class="kpi-sub">Reparto 50 / 50</span>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <!-- Proyectos -->
+        <section class="glass-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Proyectos y cobros de clientes
+            </h2>
+            <span class="badge-count" id="ag-projects-badge">0 proyectos</span>
+          </div>
+
+          <form id="project-form" class="form-grid">
+            <div class="field">
+              <label for="proj-client">Cliente / Proyecto</label>
+              <input id="proj-client" type="text" placeholder="Ej. Sitio web clínica" required />
+            </div>
+            <div class="field">
+              <label for="proj-amount">Monto (MXN)</label>
+              <input id="proj-amount" type="number" min="0" step="50" placeholder="4500" required />
+            </div>
+            <div class="field full">
+              <label class="checkbox-row">
+                <input type="checkbox" id="proj-paid" checked />
+                Ya está cobrado (si lo desmarcas queda como "Por cobrar")
+              </label>
+            </div>
+            <button type="submit" class="btn-primary full">Agregar proyecto</button>
+          </form>
+
+          <div id="projects-list" class="item-list"></div>
+        </section>
+
+        <!-- Gastos agencia + Reparto 50/50 -->
+        <section class="glass-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              Gastos operativos y reparto 50/50
+            </h2>
+          </div>
+
+          <form id="ag-expense-form" class="form-grid">
+            <div class="field">
+              <label for="ag-exp-name">Concepto</label>
+              <input id="ag-exp-name" type="text" placeholder="Ej. Dominio .com, Canva" required />
+            </div>
+            <div class="field">
+              <label for="ag-exp-amount">Monto (MXN)</label>
+              <input id="ag-exp-amount" type="number" min="1" step="10" placeholder="350" required />
+            </div>
+            <button type="submit" class="btn-primary full">Registrar gasto de agencia</button>
+          </form>
+
+          <div id="ag-expenses-list" class="item-list"></div>
+
+          <div class="split-panel">
+            <div class="slider-row">
+              <label for="reserve-slider" style="font-size:0.82rem;font-weight:600;color:var(--wine-dark);">
+                Reserva de agencia: <span id="reserve-val">15%</span>
+              </label>
+              <input type="range" id="reserve-slider" min="0" max="40" step="5" value="15" />
+            </div>
+            <div class="partners-grid">
+              <div class="partner-box">
+                <span>Carlos (50%)</span>
+                <strong id="split-carlos">$0</strong>
+              </div>
+              <div class="partner-box">
+                <span>Miguel (50%)</span>
+                <strong id="split-miguel">$0</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

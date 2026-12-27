@@ -1,0 +1,10 @@
+{
+  "name": "Mango con Chile · Finanzas",
+  "short_name": "McC Finanzas",
+  "description": "Control de finanzas personales y de la agencia Mango con Chile.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#F3ECE2",
+  "theme_color": "#531B24",
+  "orientation": "portrait"
+}
