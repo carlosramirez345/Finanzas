@@ -2,9 +2,8 @@
 // 1. Crea un proyecto en https://console.firebase.google.com/
 // 2. Activa Authentication (Google) y Cloud Firestore.
 // 3. Copia aquí el objeto firebaseConfig de tu app web.
-export const firebaseConfig = {
 
-const firebaseConfig = {
+ export const firebaseConfig = {
   apiKey: "AIzaSyAjBvMN_IwOkNzVp-7_l0i_okpqSnztGtA",
   authDomain: "finanzas-26227.firebaseapp.com",
   projectId: "finanzas-26227",
