@@ -3,13 +3,14 @@
 // 2. Activa Authentication (Google) y Cloud Firestore.
 // 3. Copia aquí el objeto firebaseConfig de tu app web.
 
-export const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.firebasestorage.app",
-  messagingSenderId: "TU_MESSAGING_SENDER_ID",
-  appId: "TU_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyAjBvMN_IwOkNzVp-7_l0i_okpqSnztGtA",
+  authDomain: "finanzas-26227.firebaseapp.com",
+  projectId: "finanzas-26227",
+  storageBucket: "finanzas-26227.firebasestorage.app",
+  messagingSenderId: "1064990959681",
+  appId: "1:1064990959681:web:0b713b7f3587447704bec0",
+  measurementId: "G-9L933D0PYS"
 };
 
 // Correos autorizados para ver y editar el módulo de la agencia Mango con Chile
